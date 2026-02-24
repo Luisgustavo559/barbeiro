@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Barbeiro</title>
+    <link rel="stylesheet" href="cadastro1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="header">
+                <div class="header-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h1>👨‍💼 Cadastro de Barbeiro</h1>
+                <p>Cadastre novos profissionais da barbearia</p>
+            </div>
+
+            <form id="barbeiroForm" class="form">
+                <!-- Dados Pessoais -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Dados Pessoais</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Nome Completo *</label>
+                            <input type="text" id="nome" placeholder="Ex: João Silva Santos" required>
+                            <span class="error-message" id="error-nome"></span>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-id-card"></i> CPF *</label>
+                            <input type="text" id="cpf" placeholder="000.000.000-00" required>
+                            <span class="error-message" id="error-cpf"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Data Nascimento</label>
+                            <input type="date" id="nascimento">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Telefone *</label>
+                            <input type="tel" id="telefone" placeholder="(11) 99999-9999" required>
+                            <span class="error-message" id="error-telefone"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="joao@barbearia.com">
+                    </div>
+                </div>
+
+                <!-- Dados Profissionais -->
+                <div class="form-section">
+                    <h3><i class="fas fa-briefcase"></i> Dados Profissionais</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-star"></i> Especialidade Principal *</label>
+                            <select id="especialidade" required>
+                                <option value="">Selecione...</option>
+                                <option value="degrade">Degradê</option>
+                                <option value="classico">Clássico/Social</option>
+                                <option value="barba">Barba</option>
+                                <option value="combo">Combos Completos</option>
+                                <option value="feminino">Cortes Femininos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tags"></i> Comissão (%)</label>
+                            <input type="number" id="comissao" min="0" max="100" placeholder="40">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-list-ul"></i> Outras Especialidades</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="extras" value="sobrancelha">
+                                <span class="checkbox-custom"></span>
+                                Sobrancelha
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="extras" value="hidratacao">
+                                <span class="checkbox-custom"></span>
+                                Hidratação Capilar
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="extras" value="navalha">
+                                <span class="checkbox-custom"></span>
+                                Acabamento Navalha
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="extras" value="coloracao">
+                                <span class="checkbox-custom"></span>
+                                Coloração
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horários e Acesso -->
+                <div class="form-section">
+                    <h3><i class="fas fa-clock"></i> Horários e Acesso</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Início Expediente</label>
+                            <select id="inicio">
+                                <option value="">Horário</option>
+                                <option value="08:00">08:00</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Fim Expediente</label>
+                            <select id="fim">
+                                <option value="">Horário</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Dias da Semana</label>
+                            <div class="days-grid">
+                                <label class="day-checkbox">
+                                    <input type="checkbox" value="segunda">
+                                    <span class="checkbox-custom"></span>Seg
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" value="terca">
+                                    <span class="checkbox-custom"></span>Ter
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" value="quarta">
+                                    <span class="checkbox-custom"></span>Qua
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" value="quinta">
+                                    <span class="checkbox-custom"></span>Qui
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" value="sexta">
+                                    <span class="checkbox-custom"></span>Sex
+                                </label>
+                                <label class="day-checkbox">
+                                    <input type="checkbox" value="sabado">
+                                    <span class="checkbox-custom"></span>Sáb
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Senha de Acesso *</label>
+                        <div class="password-group">
+                            <input type="password" id="senha" placeholder="Senha segura" required>
+                            <button type="button" class="toggle-password" id="toggleSenha">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="error-senha"></span>
+                    </div>
+                </div>
+
+                <!-- Status e Botões -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-toggle-on"></i> Status</label>
+                        <select id="status">
+                            <option value="ativo">Ativo</option>
+                            <option value="treinamento">Treinamento</option>
+                            <option value="inativo">Inativo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-camera"></i> Foto</label>
+                        <input type="file" id="foto" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" id="btnCancelar">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> <a href="gerenciamento.html"> Barbeiro </a>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Máscaras
+        // CPF
+        document.getElementById('cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            e.target.value = value.slice(0, 14);
+        });
+
+        // Telefone
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{2})(\d)/, '($1) $2');
+            value = value.replace(/(\d{5})(\d)/, '$1-$2');
+            e.target.value = value.slice(0, 15);
+        });
+
+        // Toggle senha
+        document.getElementById('toggleSenha').addEventListener('click', function() {
+            const senha = document.getElementById('senha');
+            const icon = this.querySelector('i');
+            if (senha.type === 'password') {
+                senha.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                senha.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+
+        // Validação senha
+        document.getElementById('senha').addEventListener('input', function() {
+            const senha = this.value;
+            const error = document.getElementById('error-senha');
+            if (senha.length < 6) {
+                error.textContent = 'Senha deve ter pelo menos 6 caracteres';
+                error.style.display = 'block';
+            } else {
+                error.style.display = 'none';
+            }
+        });
+
+        // Submit
+        document.getElementById('barbeiroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dados = {
+                nome: document.getElementById('nome').value,
+                cpf: document.getElementById('cpf').value,
+                telefone: document.getElementById('telefone').value,
+                especialidade: document.getElementById('especialidade').value,
+                status: document.getElementById('status').value
+            };
+            
+            alert('✅ Barbeiro cadastrado com sucesso!\n\n' + 
+                  `👤 ${dados.nome}\n` +
+                  `📱 ${dados.telefone}\n` +
+                  `✂️ ${dados.especialidade}\n` +
+                  `📊 Status: ${dados.status}`);
+            
+            this.reset();
+        });
+
+        // Cancelar
+        document.getElementById('btnCancelar').addEventListener('click', function() {
+            if (confirm('Cancelar cadastro?')) {
+                document.getElementById('barbeiroForm').reset();
+            }
+        });
+    </script>
+</body>
+</html>

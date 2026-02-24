@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <link rel="stylesheet" href="cadastro.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="header">
+                <h1>👤 Cadastro</h1>
+                <p>Crie sua conta gratuitamente</p>
+            </div>
+
+            <form id="cadastroForm" class="form">
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                    <span class="error-message" id="error-nome"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    <span class="error-message" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone *</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                    <span class="error-message" id="error-telefone"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha *</label>
+                    <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres" required>
+                    <span class="error-message" id="error-senha"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmar-senha">Confirmar Senha *</label>
+                    <input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="Digite novamente" required>
+                    <span class="error-message" id="error-confirmar"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="termos" name="termos" required>
+                        <span class="checkbox-custom"></span>
+                        Aceito os <a href="#" class="link">termos de uso</a> e política de privacidade *
+                    </label>
+                </div>
+
+                <button type="submit" classs="link" class="btn btn-primary">
+                     <a href="agendamento.html"link>Criar conta</a>
+                </button>
+
+                <p class="login-link">
+                    Já tem conta? <a href="login.html"link>Entrar</a> 
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Máscara para telefone
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{2})(\d)/, '($1) $2');
+            value = value.replace(/(\d{5})(\d)/, '$1-$2');
+            e.target.value = value.slice(0, 15);
+        });
+
+       
+        document.getElementById('senha').addEventListener('input', validarSenha);
+        document.getElementById('confirmar-senha').addEventListener('input', validarConfirmarSenha);
+
+        function validarSenha() {
+            const senha = document.getElementById('senha').value;
+            const error = document.getElementById('error-senha');
+            
+            if (senha.length < 6) {
+                error.textContent = 'Senha deve ter pelo menos 6 caracteres';
+                error.style.display = 'block';
+                return false;
+            } else {
+                error.style.display = 'none';
+                return true;
+            }
+        }
+
+        function validarConfirmarSenha() {
+            const senha = document.getElementById('senha').value;
+            const confirmar = document.getElementById('confirmar-senha').value;
+            const error = document.getElementById('error-confirmar');
+            
+            if (confirmar && confirmar !== senha) {
+                error.textContent = 'Senhas não coincidem';
+                error.style.display = 'block';
+                return false;
+            } else {
+                error.style.display = 'none';
+                return true;
+            }
+        }
+
+       
+        document.getElementById('cadastroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+           
+            let valido = true;
+            
+            if (!validarSenha()) valido = false;
+            if (!validarConfirmarSenha()) valido = false;
+            
+            if (!document.getElementById('termos').checked) {
+                alert('❌ Você deve aceitar os termos de uso');
+                return;
+            }
+
+            if (valido) {
+                const formData = {
+                    nome: document.getElementById('nome').value,
+                    email: document.getElementById('email').value,
+                    telefone: document.getElementById('telefone').value,
+                    senha: document.getElementById('senha').value
+                };
+                
+                alert('✅ Cadastro realizado com sucesso!\n\n' + 
+                      `👤 ${formData.nome}\n` +
+                      `📧 ${formData.email}\n` +
+                      `📱 ${formData.telefone}`);
+                
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento - Barbearia Moderna</title>
+    <link rel="stylesheet" href="agendamento.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="header">
+                <div class="header-icon">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <h1>✂️ Agendamento Barbearia</h1>
+                <p>Marque seu corte com os melhores barbeiros</p>
+            </div>
+
+            <form id="appointmentForm" class="form">
+                <!-- Dados do Cliente -->
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Cliente *</label>
+                    <input type="text" id="customer" placeholder="Nome completo" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Telefone</label>
+                        <input type="tel" id="phone" placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="email@exemplo.com">
+                    </div>
+                </div>
+
+                <!-- Serviços -->
+                <div class="form-group full-width">
+                    <label><i class="fas fa-list"></i> Serviço Principal *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="service" value="corte-social" required>
+                            <span class="radio-custom"></span>
+                            Corte Social (R$ 45)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="service" value="corte-degradê">
+                            <span class="radio-custom"></span>
+                            Degradê (R$ 55)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="service" value="barba">
+                            <span class="radio-custom"></span>
+                            Barbear (R$ 35)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="service" value="combo">
+                            <span class="radio-custom"></span>
+                            Combo Completo (R$ 75)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Adicionais -->
+                <div class="form-group full-width">
+                    <label><i class="fas fa-plus-circle"></i> Adicionais</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="add1" value="sobrancelha">
+                            <span class="checkbox-custom"></span>
+                            Sobrancelha (R$ 15)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="add2" value="hidratacao">
+                            <span class="checkbox-custom"></span>
+                            Hidratação (R$ 20)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="add3" value="navalha">
+                            <span class="checkbox-custom"></span>
+                            Acabamento Navalha (R$ 10)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Agendamento -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Data *</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Horário *</label>
+                        <select id="time" required>
+                            <option value="">Selecione</option>
+                            <option value="09:00">09:00</option>
+                            <option value="09:30">09:30</option>
+                            <option value="10:00">10:00</option>
+                            <option value="10:30">10:30</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="14:30">14:30</option>
+                            <option value="15:00">15:00</option>
+                            <option value="15:30">15:30</option>
+                            <option value="16:00">16:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user-tie"></i> Barbeiro</label>
+                    <select id="barber">
+                        <option value="">Qualquer barbeiro disponível</option>
+                        <option value="joao">João Silva (Especialista Degradê)</option>
+                        <option value="maria">Maria Santos (Combos)</option>
+                        <option value="carlos">Carlos Oliveira (Clássico)</option>
+                        <option value="ana">Ana Costa (Barba)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-comments"></i> Observações</label>
+                        <textarea id="notes" rows="3" placeholder="Alguma preferência especial?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Total e Botões -->
+                <div class="total-section">
+                    <div class="total-display">
+                        <span>Total: <span id="totalValue">R$ 0,00</span></span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" id="btnCancel">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Confirmar Agendamento
+                    </button>
+                    <button type="button" class="btn btn-success" id="btnWhatsApp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data mínima = hoje
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+
+        // Cálculo automático do total
+        const services = { 'corte-social': 45, 'corte-degradê': 55, 'barba': 35, 'combo': 75 };
+        const adicionais = { 'sobrancelha': 15, 'hidratacao': 20, 'navalha': 10 };
+
+        function calcularTotal() {
+            let total = 0;
+            const servico = document.querySelector('input[name="service"]:checked');
+            if (servico) total += services[servico.value];
+
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                total += adicionais[cb.value];
+            });
+
+            document.getElementById('totalValue').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        // Eventos
+        document.querySelectorAll('input[name="service"], input[type="checkbox"]').forEach(input => {
+            input.addEventListener('change', calcularTotal);
+        });
+
+        // Submit
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const servico = document.querySelector('input[name="service"]:checked').value;
+            
+            alert('✅ Agendamento confirmado!\n\n' +
+                  `Cliente: ${document.getElementById('customer').value}\n` +
+                  `Serviço: ${servico.toUpperCase()} - R$ ${services[servico]}\n` +
+                  `Data/Hora: ${document.getElementById('date').value} ${document.getElementById('time').value}\n` +
+                  `Total: ${document.getElementById('totalValue').textContent}`);
+            
+            this.reset();
+            document.getElementById('date').setAttribute('min', today);
+            calcularTotal();
+        });
+
+        // Cancelar
+        document.getElementById('btnCancel').onclick = function() {
+            if(confirm('Cancelar agendamento?')) {
+                document.getElementById('appointmentForm').reset();
+                document.getElementById('date').setAttribute('min', today);
+                calcularTotal();
+            }
+        };
+
+        // WhatsApp
+        document.getElementById('btnWhatsApp').onclick = function() {
+            const phone = '5511999999999'; // Número da barbearia
+            const customer = document.getElementById('customer').value;
+            const service = document.querySelector('input[name="service"]:checked')?.value || 'não selecionado';
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const total = document.getElementById('totalValue').textContent;
+
+            const message = `Olá! Quero agendar:\nCliente: ${customer}\nServiço: ${service.toUpperCase()}\nData: ${date} ${time}\nTotal: ${total}`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        };
+    </script>
+</body>
+</html>

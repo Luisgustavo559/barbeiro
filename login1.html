@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Barbeiro - Barbearia Pro</title>
+    <link rel="stylesheet" href="login1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Background decorativo -->
+        <div class="bg-decoration">
+            <div class="scissors-icon"><i class="fas fa-cut"></i></div>
+            <div class="barber-pole"></div>
+        </div>
+
+        <div class="container">
+            <div class="login-card">
+                <div class="header">
+                    <div class="logo">
+                        <i class="fas fa-scissors"></i>
+                        <h1>Barbearia Pro</h1>
+                    </div>
+                    <div class="role-badge">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Área do Barbeiro</span>
+                    </div>
+                </div>
+
+                <form id="loginForm" class="form">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <i class="fas fa-user-tie input-icon"></i>
+                            <input type="text" id="usuario" name="usuario" placeholder="CPF ou Email" required>
+                            <span class="error-message" id="error-usuario"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="senha" name="senha" placeholder="Senha" required>
+                            <span class="input-toggle" id="toggleSenha">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                            <span class="error-message" id="error-senha"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lembrar">
+                            <span class="checkbox-custom"></span>
+                            Lembrar acesso
+                        </label>
+                        <a href="#" class="link">Esqueceu a senha?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                       <a href="gerenciamento.html"></a> Acessar Painel </a>
+                    </button>
+
+                    <div class="divider">
+                        <span>ou</span>
+                    </div>
+
+                    <button type="button" class="btn btn-google">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                </form>
+
+                <div class="footer-links">
+                    <a href="cadastro1.html" class="link">Primeiro acesso? Cadastre-se</a>
+                </div>
+            </div>
+
+            <!-- Demo users -->
+            <div class="demo-users">
+                <div class="demo-title">👨‍💼 Demo Barbeiros:</div>
+                <div class="demo-list">
+                    <div class="demo-user">CPF: 123.456.789-00 | Senha: 123456</div>
+                    <div class="demo-user">Email: joao@barbearia.com | Senha: barbeiro1</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle senha
+        document.getElementById('toggleSenha').addEventListener('click', function() {
+            const senhaInput = document.getElementById('senha');
+            const icon = this.querySelector('i');
+            
+            if (senhaInput.type === 'password') {
+                senhaInput.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                senhaInput.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+
+        // Demo users para teste
+        const demoUsers = {
+            '123.456.789-00': '123456',
+            'joao@barbearia.com': 'barbeiro1',
+            'maria@barbearia.com': 'barbeiro2'
+        };
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const usuario = document.getElementById('usuario').value.trim();
+            const senha = document.getElementById('senha').value;
+            
+            // Validação demo
+            if (demoUsers[usuario] && demoUsers[usuario] === senha) {
+                document.body.classList.add('success');
+                
+                // Simular carregamento
+                const btn = document.querySelector('.btn-primary');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Carregando...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('✅ Login realizado!\n\n👨‍💼 Bem-vindo ao painel do barbeiro!\n\n' +
+                          'Próximo passo: Dashboard de cortes →');
+                    window.location.href = '#dashboard';
+                }, 1500);
+                
+            } else {
+                // Erro
+                document.getElementById('error-senha').textContent = '❌ Usuário ou senha incorretos';
+                document.getElementById('error-senha').style.display = 'block';
+                document.getElementById('senha').classList.add('error');
+                document.body.classList.add('error-shake');
+                
+                setTimeout(() => {
+                    document.body.classList.remove('error-shake');
+                }, 500);
+            }
+        });
+
+        // Enter no campo usuário foca senha
+        document.getElementById('usuario').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('senha').focus();
+            }
+        });
+    </script>
+</body>
+</html>

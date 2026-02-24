@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Cortes - Barbearia</title>
+    <link rel="stylesheet" href="./gerenciamento.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cut"></i>
+                    <h2>Barbearia Pro</h2>
+                </div>
+                <div class="user-info">
+                    <span>Bem-vindo, João!</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-day"></i>
+                    <span class="stat-number">24</span>
+                    <span class="stat-label">Cortes Hoje</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Clientes Hoje</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></span>
+                    <span class="stat-number">R$ 1.240</span>
+                    <span class="stat-label">Faturamento Dia</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Pendentes</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Pesquisar cliente ou serviço...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="hoje">Hoje</button>
+                    <button class="filter-btn" data-filter="pendente">Pendentes</button>
+                    <button class="filter-btn" data-filter="concluido">Concluídos</button>
+                </div>
+                <button class="btn btn-primary add-btn">
+                    <i class="fas fa-plus"></i> Novo Corte
+                </button>
+            </div>
+
+            <!-- Cortes Table -->
+            <div class="table-container">
+                <table class="cortes-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Serviço</th>
+                            <th>Barbeiro</th>
+                            <th>Data/Hora</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="cliente-info">
+                                    <div class="avatar">JS</div>
+                                    João Silva
+                                </div>
+                            </td>
+                            <td><span class="service-badge degradê">Degradê</span></td>
+                            <td><i class="fas fa-user-tie"></i> João</td>
+                            <td>24/02 14:30</td>
+                            <td>R$ 55</td>
+                            <td><span class="status agendado">Agendado</span></td>
+                            <td>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="cliente-info">
+                                    <div class="avatar">MS</div>
+                                    Maria Santos
+                                </div>
+                            </td>
+                            <td><span class="service-badge combo">Combo Completo</span></td>
+                            <td><i class="fas fa-user-tie"></i> Maria</td>
+                            <td>24/02 15:00</td>
+                            <td>R$ 75</td>
+                            <td><span class="status em-progresso">Em Progresso</span></td>
+                            <td>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="cliente-info">
+                                    <div class="avatar">CO</div>
+                                    Carlos Oliveira
+                                </div>
+                            </td>
+                            <td><span class="service-badge social">Corte Social</span></td>
+                            <td><i class="fas fa-user-tie"></i> Carlos</td>
+                            <td>24/02 16:00</td>
+                            <td>R$ 45</td>
+                            <td><span class="status concluido">Concluído</span></td>
+                            <td>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="cliente-info">
+                                    <div class="avatar">AP</div>
+                                    Ana Pereira
+                                </div>
+                            </td>
+                            <td><span class="service-badge barba">Barba</span></td>
+                            <td><i class="fas fa-user-tie"></i> Ana</td>
+                            <td>25/02 09:30</td>
+                            <td>R$ 35</td>
+                            <td><span class="status pendente">Pendente</span></td>
+                            <td>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Novo Corte -->
+    <div class="modal" id="modalNovo">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Corte</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form class="modal-form">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <input type="text" placeholder="Nome do cliente">
+                </div>
+                <div class="form-group">
+                    <label>Serviço</label>
+                    <select>
+                        <option>Corte Social - R$45</option>
+                        <option>Degradê - R$55</option>
+                        <option>Barba - R$35</option>
+                        <option>Combo - R$75</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group">
+                        <label>Horário</label>
+                        <select>
+                            <option>14:00</option>
+                            <option>14:30</option>
+                            <option>15:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Abrir modal novo corte
+        document.querySelector('.add-btn').addEventListener('click', function() {
+            document.getElementById('modalNovo').style.display = 'flex';
+        });
+
+        // Fechar modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('modalNovo').style.display = 'none';
+        });
+
+        // Fechar modal clicando fora
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('modalNovo');
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                this.classList.add('active');
+            });
+        });
+
+        // Ações dos botões
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.classList.contains('edit')) {
+                    alert('✏️ Editar corte');
+                } else {
+                    if (confirm('🗑️ Deletar este corte?')) {
+                        this.closest('tr').style.display = 'none';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
